@@ -151,7 +151,7 @@ const fmtInt = n => Number(n).toLocaleString("en-US");
       chartDel.setOption({
         tooltip: { trigger: "axis" },
         grid: { left: 44, right: 16, top: 20, bottom: 32 },
-        xAxis: { type: "category", data: data.delivery.map(x => x.delivery_bucket.replace(/^\d+\.\s*/, "")) },
+        xAxis: { type: "category", axisLabel: { interval: 0, fontSize: 11 }, data: data.delivery.map(x => x.delivery_bucket.replace(/^\d+\.\s*/, "").replace(/ngay/g, "ngày")) },
         yAxis: { type: "value", min: 0, max: 5 },
         series: [{ type: "bar", barMaxWidth: 34, data: data.delivery.map(x => ({ value: x.avg_review_score, itemStyle: { color: x.avg_review_score < 3.5 ? "#dc2626" : "#1e3a5f", borderRadius: [4, 4, 0, 0] } })), label: { show: true, position: "top", formatter: "{c}" } }]
       });
@@ -168,7 +168,7 @@ const fmtInt = n => Number(n).toLocaleString("en-US");
         ],
         series: [
           { name: "Internet (%)", type: "bar", barMaxWidth: 26, data: data.worldbank.map(w => w.internet_pct), itemStyle: { color: "#3b82f6", borderRadius: [4, 4, 0, 0] } },
-          { name: '', type: "line", yAxisIndex: 1, data: data.worldbank.map(w => w.gdp_per_capita_usd), itemStyle: { color: "#b45309" }, lineStyle: { width: 2.5 } }
+          { name: "GDP/người (USD)", type: "line", yAxisIndex: 1, data: data.worldbank.map(w => w.gdp_per_capita_usd), itemStyle: { color: "#b45309" }, lineStyle: { width: 2.5 } }
         ]
       });
 
