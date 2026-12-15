@@ -1,0 +1,5 @@
+cluster,num_users,avg_recency_days,avg_frequency,avg_monetary_usd,total_revenue_usd,segment
+2,67142,16.04,7.69,3651.62,245176844.97,VIP / Trung thành
+1,196123,15.87,1.9,823.02,161412489.63,Khách mới tiềm năng
+3,219941,46.88,1.24,328.65,72283819.63,Nguy cơ rời bỏ
+0,214264,15.5,1.12,122.65,26279238.54,Phổ thông / Chi tiêu thấp

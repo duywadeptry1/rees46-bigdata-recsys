@@ -1,0 +1,6 @@
+delivery_bucket,num_items,avg_review_score
+1. <= 5 ngay,19176,4.36
+2. 6-10 ngay,37769,4.26
+3. 11-15 ngay,25151,4.17
+4. 16-25 ngay,19379,3.93
+5. > 25 ngay,7582,2.64

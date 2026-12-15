@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: rees46-bigdata-recsys
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: uvicorn app.server:app --host 0.0.0.0 --port $PORT

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+tmp_spark/
+data/bronze/
+data/silver/
+data/gold/user_rfm_parquet/
+.DS_Store
+
+*.crc
+.~lock.*

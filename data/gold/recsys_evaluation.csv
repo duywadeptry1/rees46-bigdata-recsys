@@ -1,0 +1,4 @@
+model,precision_at_10,recall_at_10,hitrate_at_10,ndcg_at_10,coverage_pct
+Popularity Baseline,0.02175,0.15017,0.19031,0.08572,0.008
+Spark ALS (Implicit),0.03146,0.22594,0.27238,0.1417,0.354
+Hybrid (ALS + Category),0.03143,0.22542,0.27124,0.14119,0.416

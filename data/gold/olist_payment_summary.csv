@@ -1,0 +1,5 @@
+payment_type,num_orders,avg_item_price_brl,avg_review_score
+credit_card,73220,125.32,4.08
+boleto,19191,104.19,4.07
+voucher,2582,94.86,4.07
+debit_card,1484,107.67,4.21

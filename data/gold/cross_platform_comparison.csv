@@ -1,0 +1,5 @@
+platform,data_type,purchased_items,unique_buyers,avg_item_price,repeat_buyer_pct,extra_signals
+REES46 (10-11/2019),Clickstream (110M events),1659788,697470,$304.35 USD,36.84%,"Funnel, Session, Implicit Feedback"
+Olist Brazil (2016-2018),Relational (9 tables),110197,96478,R$119.98 BRL,~3.00% (unique customer),"Review (4.08/5), Payment, Delivery"
+Retailrocket (2015),Clickstream (2.76M events),22457,1407580,N/A (Anonymized),Conv: 0.843%,"235,061 items, Funnel benchmark"
+UCI Online Retail II (UK),Invoices (1.07M rows),40077,43,£20.97M GBP,Cancel: 1.83%,Cross-border (43 countries)
