@@ -14,7 +14,7 @@ const fmtInt = n => Number(n).toLocaleString("en-US");
       const data = await (await fetch("/api/overview")).json();
       const k = data.kpi;
       document.getElementById("kpi-grid").innerHTML = [
-        ["Tổng sự kiện xử lý", fmtInt(k.total_events), "109,95M dòng (2 tháng) — giảm 86,7% Parquet"],
+        ["Tổng sự kiện xử lý", fmtInt(k.total_events), "109,95M dòng (2 tháng) — giảm 86,3% Parquet"],
         ["Tổng doanh thu", "$" + (k.total_revenue / 1e6).toFixed(2) + "M", fmtInt(k.total_purchases) + " đơn mua hoàn tất"],
         ["Tỷ lệ chuyển đổi", k.conversion_rate + "%", "Tính theo Purchase / View"],
         ["Quy mô sàn", (k.total_users / 1e6).toFixed(2) + "M khách", fmtInt(k.total_products) + " mã sản phẩm"]
@@ -28,7 +28,7 @@ const fmtInt = n => Number(n).toLocaleString("en-US");
         chartCat.setOption({
           tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: p => { const c = cats[p[0].dataIndex]; return `<b>${c.cat_l1}</b><br/>Doanh thu: ${fmtUsd(c.revenue_usd)}<br/>Lượt mua: ${fmtInt(c.purchases)}<br/>Chuyển đổi: ${c.view_to_purchase_pct}%`; } },
           grid: { left: 12, right: 68, top: 8, bottom: 24, containLabel: true },
-          xAxis: { type: useLog ? "log" : "value", min: useLog ? 1 : 0, splitLine: { lineStyle: { color: "#f1f5f9" } }, axisLabel: { color: "#6b7280", fontSize: 11, formatter: v => "$" + v + "M" } },
+          xAxis: { type: useLog ? "log" : "value", splitNumber: 3, axisLabel: { hideOverlap: true, formatter: v => '$' + (v >= 1e6 ? (v/1e6).toFixed(0)+'M' : v) }, min: useLog ? 1 : 0, splitLine: { lineStyle: { color: "#f1f5f9" } }, axisLabel: { color: "#6b7280", fontSize: 11, formatter: v => "$" + v + "M" } },
           yAxis: { type: "category", axisLine: { lineStyle: { color: "#e5e7eb" } }, axisTick: { show: false }, axisLabel: { color: "#374151", fontSize: 11.5 }, data: cats.map(c => c.cat_l1) },
           series: [{ type: "bar", data: cats.map(c => +(c.revenue_usd / 1e6).toFixed(2)), itemStyle: { color: "#1d4ed8", borderRadius: [0, 4, 4, 0] }, barMaxWidth: 15, label: { show: true, position: "right", fontSize: 11, color: "#374151", formatter: p => "$" + p.value + "M" } }]
         }, true);
@@ -117,7 +117,7 @@ const fmtInt = n => Number(n).toLocaleString("en-US");
       document.getElementById("multi-kpi").innerHTML = [
         ["Tổng hồ dữ liệu", "7 nguồn", "> 113,88 triệu bản ghi (Clickstream, SQL, API)"],
         ["Đỉnh " + peak.event_date, "$" + (peak.revenue_usd / 1e6).toFixed(2) + "M", "€" + (peak.revenue_eur / 1e6).toFixed(2) + "M (gấp " + (peak.revenue_usd / avgNorm).toFixed(2) + "x ngày thường)"],
-        ["Retailrocket vs REES46", "0.84% vs 1.82%", "So sánh tỷ lệ chuyển đổi 2 sàn Clickstream"],
+        ["Retailrocket vs REES46", "0.84% vs 1.59%", "So sánh tỷ lệ chuyển đổi 2 sàn Clickstream"],
         ["UCI Cross-border", "£20.97M", "43 quốc gia · Tỷ lệ hủy đơn 1.83%"]
       ].map(([l, v, s]) => `<div class="card"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
 
