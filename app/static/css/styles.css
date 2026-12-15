@@ -1,0 +1,54 @@
+:root {
+      --bg: #f4f5f7; --card: #ffffff; --border: #e2e5ea;
+      --ink: #111827; --muted: #6b7280; --accent: #1d4ed8; --accent-soft: #eff6ff;
+      --green: #047857; --amber: #b45309;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+    .brand small { color: var(--muted); font-weight: 400; font-size: 12px; }
+    nav { display: flex; gap: 4px; }
+    nav button { background: none; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13.5px; font-weight: 500; color: var(--muted); transition: 0.15s; }
+    nav button:hover { background: var(--bg); color: var(--ink); }
+    nav button.active { background: var(--accent-soft); color: var(--accent); }
+    main { max-width: 1240px; margin: 24px auto; padding: 0 24px 48px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; }
+    .kpi-label { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .card-title { font-size: 14.5px; font-weight: 600; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .card-title span { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .chart-box { width: 100%; height: 320px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: #fafafa; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f0f1f4; }
+    tr:hover td { background: #f9fafb; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    select, input { height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13.5px; background: #fff; color: var(--ink); min-width: 190px; }
+    .btn { height: 36px; padding: 0 16px; border: none; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 500; cursor: pointer; font-size: 13.5px; }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .banner { padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .banner.warm { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .banner.cold { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .prod-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 14px; transition: border-color 0.15s; }
+    .prod-card:hover { border-color: #93c5fd; }
+    .rank-tag { width: 32px; height: 32px; border-radius: 6px; background: var(--bg); color: var(--ink); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
+    .prod-main { flex: 1; min-width: 0; }
+    .prod-id { font-weight: 600; font-size: 14px; }
+    .prod-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 4px; background: #f3f4f6; color: #374151; font-size: 11.5px; font-weight: 500; margin-right: 6px; text-transform: uppercase; }
+    .prod-price { text-align: right; }
+    .price-val { font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .score-val { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    @media (max-width: 900px) { .kpi-grid, .grid-2, .prod-grid { grid-template-columns: 1fr; } }
