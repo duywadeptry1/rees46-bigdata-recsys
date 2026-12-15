@@ -164,11 +164,11 @@ const fmtInt = n => Number(n).toLocaleString("en-US");
         xAxis: { type: "category", data: data.worldbank.map(w => w.iso3) },
         yAxis: [
           { type: "value", name: "Internet %", max: 100 },
-          { type: "value", name: "GDP ($)", axisLabel: { formatter: v => "$" + (v/1000).toFixed(0) + "k" } }
+          { type: "value", name: '', axisLabel: { formatter: v => "$" + (v/1000).toFixed(0) + "k" } }
         ],
         series: [
           { name: "Internet (%)", type: "bar", barMaxWidth: 26, data: data.worldbank.map(w => w.internet_pct), itemStyle: { color: "#3b82f6", borderRadius: [4, 4, 0, 0] } },
-          { name: "GDP/người (USD)", type: "line", yAxisIndex: 1, data: data.worldbank.map(w => w.gdp_per_capita_usd), itemStyle: { color: "#b45309" }, lineStyle: { width: 2.5 } }
+          { name: '', type: "line", yAxisIndex: 1, data: data.worldbank.map(w => w.gdp_per_capita_usd), itemStyle: { color: "#b45309" }, lineStyle: { width: 2.5 } }
         ]
       });
 
