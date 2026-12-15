@@ -81,4 +81,9 @@ def api_recommend(user_id: int = Query(...), category: str = Query("all")):
                 FROM read_parquet('{GOLD}/product_catalog.parquet/*.parquet')
                 ORDER BY total_purchases DESC, total_views DESC LIMIT 10
             """).df()
-    return {"mode": "cold", "user_id": user_id, "rfm": rfm, "category": category, "items": fb.to_dict(orient="records")}
+        is_warm = db.execute(f"""
+            SELECT 1 FROM read_parquet('{GOLD}/user_recommendations.parquet/*.parquet')
+            WHERE user_id = ? LIMIT 1
+        """, [user_id]).fetchone() is not None
+    mode = "warm_fallback" if (is_warm and category != "all") else "cold"
+    return {"mode": mode, "user_id": user_id, "rfm": rfm, "category": category, "items": fb.to_dict(orient="records")}

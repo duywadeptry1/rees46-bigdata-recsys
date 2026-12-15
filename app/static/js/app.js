@@ -88,7 +88,7 @@ const fmtInt = n => Number(n).toLocaleString("en-US");
         const rfmText = data.rfm ? `<span>Recency: <b>${data.rfm.recency} ngày</b> &middot; Phiên mua: <b>${data.rfm.frequency}</b> &middot; Chi tiêu: <b>${fmtUsd(data.rfm.monetary)}</b></span>` : "";
         banner.innerHTML = `<div class="banner warm"><span>Khách hàng <b>#${data.user_id}</b> (Warm-Start) — Đề xuất cá nhân hóa từ mô hình Hybrid</span>${rfmText}</div>`;
       } else {
-        banner.innerHTML = `<div class="banner cold"><span>Khách hàng <b>#${data.user_id}</b> chưa có lịch sử tương tác (Cold-Start) — Chuyển sang danh sách bán chạy (${data.category === "all" ? "toàn sàn" : data.category})</span></div>`;
+        banner.innerHTML = `<div class="banner cold"><span>Khách hàng <b>#${data.user_id}</b> ${data.mode === "warm_fallback" ? "chưa có tương tác trong danh mục này — Gợi ý bán chạy theo bộ lọc" : "chưa có lịch sử tương tác (Cold-Start) — Chuyển sang danh sách bán chạy"} (${data.category === "all" ? "toàn sàn" : data.category})</span></div>`;
       }
 
       document.getElementById("prod-grid").innerHTML = data.items.map(it => `
