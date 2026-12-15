@@ -47,15 +47,25 @@ def api_recommend(user_id: int = Query(...), category: str = Query("all")):
             """, [user_id]).df()
             rfm = rfm_df.iloc[0].to_dict() if len(rfm_df) > 0 else None
 
-        recs = db.execute(f"""
-            SELECT r.rank, r.product_id, c.cat_l1, c.cat_l2, c.brand, c.avg_price, r.hybrid_score AS score, c.total_purchases
-            FROM read_parquet('{GOLD}/user_recommendations.parquet/*.parquet') r
-            LEFT JOIN read_parquet('{GOLD}/product_catalog.parquet/*.parquet') c ON r.product_id = c.product_id
-            WHERE r.user_id = ? ORDER BY r.rank ASC
-        """, [user_id]).df()
+        if category != "all":
+            recs = db.execute(f"""
+                SELECT ROW_NUMBER() OVER (ORDER BY r.rank ASC) AS rank,
+                       r.product_id, c.cat_l1, c.cat_l2, c.brand, c.avg_price, r.hybrid_score AS score, c.total_purchases
+                FROM read_parquet('{GOLD}/user_recommendations.parquet/*.parquet') r
+                INNER JOIN read_parquet('{GOLD}/product_catalog.parquet/*.parquet') c ON r.product_id = c.product_id
+                WHERE r.user_id = ? AND c.cat_l1 = ?
+                ORDER BY r.rank ASC LIMIT 10
+            """, [user_id, category]).df()
+        else:
+            recs = db.execute(f"""
+                SELECT r.rank, r.product_id, c.cat_l1, c.cat_l2, c.brand, c.avg_price, r.hybrid_score AS score, c.total_purchases
+                FROM read_parquet('{GOLD}/user_recommendations.parquet/*.parquet') r
+                LEFT JOIN read_parquet('{GOLD}/product_catalog.parquet/*.parquet') c ON r.product_id = c.product_id
+                WHERE r.user_id = ? ORDER BY r.rank ASC
+            """, [user_id]).df()
 
         if len(recs) > 0:
-            return {"mode": "warm", "user_id": user_id, "rfm": rfm, "items": recs.to_dict(orient="records")}
+            return {"mode": "warm", "user_id": user_id, "category": category, "rfm": rfm, "items": recs.to_dict(orient="records")}
 
         if category != "all":
             fb = db.execute(f"""
